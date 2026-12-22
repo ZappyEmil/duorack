@@ -1,12 +1,14 @@
 // Walks every part along its assembly path and looks for anything it hits on the way. Needs build/rack.sc from check.sh.
-// Order: bricks, upper frame, lid, screws, then PCs, inserts and door from the front.  node motion.mjs
+// Order: switch, Pi and keystones into their inserts; bricks, upper frame, lid, screws, then PCs, inserts and door from the front.  node motion.mjs
 import fs from 'fs'; import { spawn } from 'child_process';
 const SC = process.env.SOLIDCRAFT || 'solidcraft-cli';
 const all = JSON.parse(fs.readFileSync('build/e-rack.json', 'utf8')).bodies.map(b => b.name), has = r => all.filter(n => r.test(n));
 const front = [[-150, 1.7], [-100, 1.7], [-60, 1.7], [-30, 1.7], [-10, 1.7], [-3, 1.7], [0, 1.7], [0, .8]].map(([y, z]) => [0, y, z]), down = [15, 13, 10, 6, 3, 1, .3].map(z => [0, 0, z]);
 const bricks = has(/^REF Brick/), low = ['Lower frame', ...bricks], up = ['Upper frame'], rest = p => all.filter(n => !p.includes(n));
-const pc = i => has(new RegExp(`^REF (PC|Dark|Red|Ports) ${i}$`)), sw = has(/^(Switch insert|REF Switch|REF Port )/), pi = has(/^(Pi insert|REF (Pi|Cooler|Usb|Key))/);
-const jobs = [['Power bricks', bricks, ['Lower frame'], [-150, -80, -30].map(y => [0, y, .5])], ['Upper frame', up, low, down], ['Lid', ['Lid'], [...low, ...up], down],
+const pc = i => has(new RegExp(`^REF (PC|Dark|Red|Face|Mesh|Button) ${i}$`)), sw = has(/^(Switch insert|REF Switch|REF Port |REF Led )/), pi = has(/^(Pi insert|REF (Pi|Cooler|Usb|Hole|Key))/);
+const board = has(/^REF (Pi|Cooler|Usb|Hole)/), box = sw.slice().filter(n => n !== 'Switch insert'), drop = [60, 40, 25, 12, 6, 3, 1, .2].map(z => [0, 0, z]);
+const jobs = [['Switch in tray', box, ['Switch insert'], drop], ['Pi in tray', board, ['Pi insert', ...has(/^REF Key/)], [...drop.map(([x, y, z]) => [x, 5, z]), [0, 3, .2], [0, 1, .2], [0, 0, .1]]], ['Keystones', has(/^REF Key/), ['Pi insert'], [40, 20, 10, 5, 2, .2].map(y => [0, y, 0])],
+  ['Power bricks', bricks, ['Lower frame'], [200, 150, 90, 40, 10, .5].map(z => [0, 0, z])], ['Upper frame', up, low, down], ['Lid', ['Lid'], [...low, ...up], down],
   ...[-1, 1].map(s => { const b = has(s < 0 ? /^M4 [1256]$/ : /^M4 [3478]$/); return [`Screws ${s < 0 ? 'left' : 'right'}`, b, rest(b), [14, 9, 5, 2].map(x => [s * x, 0, 0])]; }),
   ...[0, 1, 2].map(i => [`PC ${i + 1}`, pc(i), rest(pc(i)), front]), ['Switch insert', sw, rest(sw), front], ['Pi insert', pi, rest(pi), front], ['Door', ['Door'], rest(['Door']), front.map(([x, y, z]) => [x, y, z])]];
 // One headless SolidCraft per part, spoken to over MCP (JSON lines on stdin/stdout)

@@ -2,7 +2,7 @@
 
 Et printet bordrack til tre Lenovo Tiny, en switch med 8 porter, en Raspberry Pi og strømklossene. To rammer stables på fire tapper og låses med åtte like skruer.
 
-**[Åpne 3D-visningen](https://zappyemil.github.io/duorack/)** · [Last ned printfilene](https://github.com/ZappyEmil/duorack/releases/latest) · [English](README.md)
+**[Se det bygge seg selv](https://zappyemil.github.io/duorack/)** · [Bildemanual (PDF)](docs/manual/duorack-manual.pdf) · [Last ned printfilene](https://github.com/ZappyEmil/duorack/releases/latest) · [English](README.md)
 
 ![DuoRack ferdig montert](docs/img/front.jpg)
 
@@ -13,14 +13,14 @@ Et printet bordrack til tre Lenovo Tiny, en switch med 8 porter, en Raspberry Pi
 <!--TABLE-->
 | Fil | Farge | Vekt | Tid |
 |---|---|---:|---:|
-| [Prøvebit](print/0-test-coupon.3mf) | valgfri | 12,9 g | 1 t 1 min |
+| [Prøvebit](print/0-test-coupon.3mf) | valgfri | 13,0 g | 1 t 2 min |
 | [Nedre ramme](print/1-lower-frame-black.3mf) | svart | 139,9 g | 10 t 36 min |
 | [Øvre ramme](print/2-upper-frame-white.3mf) | hvit | 98,9 g | 7 t 58 min |
 | [Lokk](print/3-lid-black.3mf) | svart | 51,8 g | 3 t 14 min |
-| [Luke](print/4-door-white.3mf) | hvit | 22,7 g | 1 t 33 min |
-| [Switch-innsats](print/5-switch-insert-black.3mf) | svart | 42,1 g | 2 t 25 min |
-| [Pi-innsats](print/6-pi-insert-black.3mf) | svart | 47,4 g | 2 t 42 min |
-| **Racket, uten prøvebiten** | svart 281 g, hvit 122 g | **402,8 g** | **28 t 28 min** |
+| [Luke](print/4-door-black.3mf) | svart | 22,8 g | 1 t 33 min |
+| [Switch-innsats](print/5-switch-insert-black.3mf) | svart | 45,8 g | 2 t 35 min |
+| [Pi-innsats](print/6-pi-insert-black.3mf) | svart | 46,8 g | 2 t 45 min |
+| **Racket, uten prøvebiten** | svart 307 g, hvit 99 g | **406,0 g** | **28 t 41 min** |
 <!--/TABLE-->
 
 Slicet i OrcaSlicer for Anycubic Kobra 2 Neo: PLA, 0,4 mm dyse, 0,2 mm lag, 3 vegger, 15 % fyll, 4 mm brim, ingen støtte. Vekten er med brim. Tiden er slicerens anslag, så regn med litt avvik på printeren. Innstillingene ligger i 3MF-filene. Behold retningen delene har i filen.
@@ -29,8 +29,8 @@ Slicet i OrcaSlicer for Anycubic Kobra 2 Neo: PLA, 0,4 mm dyse, 0,2 mm lag, 3 ve
 
 - 8 stk. M4×10 med sylinder- eller panhode. Ikke 12 mm, de er for lange.
 - 4 stk. M2,5×6 til Raspberry Pi
-- 4 keystone-kontakter
-- 4 små selvklebende gummiføtter
+- 5 keystone-kontakter med RJ45 på begge sider
+- 4 selvklebende gummiføtter, ca. 12 mm brede
 
 ## Prøvebiten
 
@@ -44,17 +44,29 @@ Er noe for trangt eller for løst, endrer du `gap`, `m4tap` eller `key` i [`cad/
 
 ![DuoRack tatt fra hverandre](docs/img/open.jpg)
 
-1. Legg strømklossene i den nedre rammen. Før kablene ut bak.
-2. Sett den øvre rammen på de fire tappene. Skru inn fire skruer fra sidene.
-3. Sett lokket på tappene. Fire skruer til.
-4. Løft fronten på hver PC over den lille leppa, skyv inn og senk.
-5. Bryt de tynne finnene ut av de to innsatsene. Skru fast Pi-en, klikk inn keystone-kontaktene, og sett inn begge på samme måte som PC-ene.
-6. Hekt luka over de to fremre hyllene.
+[Bildemanualen](docs/manual/duorack-manual.pdf) viser de samme stegene uten ord.
+
+1. Fest de fire gummiføttene under den nedre rammen.
+2. Senk switchen ned i panelet sitt, med portene frem.
+3. Klikk de fem keystone-kontaktene inn i Pi-panelet bakfra.
+4. Sett Pi-en ned rett bak panelet, skyv den frem og fest den med fire M2,5-skruer.
+5. Legg strømklossene i den nedre rammen. Før kablene ut bak.
+6. Sett den øvre rammen på de fire tappene. Skru inn fire M4-skruer fra sidene.
+7. Sett lokket på tappene. Fire skruer til.
+8. Løft fronten på hver PC over den lille leppa, skyv inn og senk.
+9. Sett inn switch-panelet og Pi-panelet på samme måte.
+10. Hekt luka over de to fremre hyllene.
+
+Kabler: Hver PC går fra baksiden og inn bak i en keystone. En kort kabel på fronten går videre til switchen. Den fjerde keystonen tar kabelen fra ruteren, og den femte er ledig. Pi-en går rett til switchen.
+
+## Egne paneler
+
+Hver enhet får én høydeenhet (1U, 44,45 mm). Bredden, 204 mm, er rackets egen, så paneler laget for 10-tommers rack passer ikke. Start med det [blanke panelet](print/extra-blank-insert.stl) og målene i [MODULES.md](MODULES.md).
 
 ## Mål dette først
 
 - PC-en kan være opptil 180 mm bred og 37 mm høy med føtter. Sitter gummiføttene nærmere sidekanten enn ca. 6 mm, må de av.
-- Switchen er regnet som TP-Link TL-SG108E, 158 × 101 × 25 mm.
+- Switchen er regnet som TP-Link TL-SG108E, 158 × 101 × 25 mm. Åpningene er plassert etter tegninger og bilder. Print switch-panelet før rammene, og hold switchen opp mot det.
 
 Trekk ut én PC om gangen. Med alle tre ute er racket nær å velte av seg selv. PLA mykner rundt 55–60 °C, så hold racket unna lukkede skap og direkte sol.
 

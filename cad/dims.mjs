@@ -8,6 +8,7 @@ export const M = {
   shelf: 3, ledge: 6, lip: 1.5,      // shelf height in each U, ledge width, front lip
   peg: [7, 12, 14], gap: 0.25,       // joint peg (x, y, z) and clearance per side   <- tune with the test coupon
   m4free: 4.4, m4tap: 3.6,           // screw clearance hole / hole the M4 cuts its own thread in
+  panelGap: 2.1,                     // gap between two 1U fronts: the lip (1.5) plus room to lift
   key: [14.9, 19.3], keyPanel: 1.6,  // keystone cut-out and panel thickness
   pc: [179, 182.9, 34.5], sw: [158, 101, 25],
 };

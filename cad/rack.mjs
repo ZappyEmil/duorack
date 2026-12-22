@@ -1,9 +1,9 @@
 // DuoRack: parametric generator. All dimensions in mm. X = width, Y = depth (0 = front), Z = up.
-// Writes a SolidCraft command list:  node rack.mjs [name=rack] [lift=mm] [out=mm] [liftswitch=mm] [tall=1] [fins=0]
+// Writes a SolidCraft command list:  node rack.mjs [name=rack] [lift=mm] [out=mm] [liftswitch=mm] [tall=1] [plugs=1] [slots=1]
 //   lift / out / liftswitch move equipment, to check the lift-over-the-lip motion. tall=1 uses PCs with rubber feet.
 import fs from 'fs';
 const A = Object.fromEntries(process.argv.slice(2).map(a => a.split('=')));
-const NAME = A.name || 'rack', LIFT = +(A.lift || 0), OUT = +(A.out || 0), LIFTSW = +(A.liftswitch || 0), TALL = +(A.tall || 0), FINS = +(A.fins ?? 1);
+const NAME = A.name || 'rack', LIFT = +(A.lift || 0), OUT = +(A.out || 0), LIFTSW = +(A.liftswitch || 0), TALL = +(A.tall || 0);
 
 import { M } from "./dims.mjs";
 if (TALL) M.pc[2] = 37;
@@ -80,37 +80,58 @@ const lid = (q, z, color) => {
 };
 // 1U insert: front, tray and two runners to the rear ledges. The notch drops over the front lip.
 const insert = (q, b, z, depth, color, front, floor) => {
-  const t = z + T0 + .05, x = 89.5; q.poly(b, 'new', 'XZ', FY, [chamfered(-X, X, t, t + U - 2.7)], M.front); q.poly(b, 'cut', 'XZ', FY - 1, front, M.front + 2);
+  const t = z + T0 + .05, x = 89.5; q.poly(b, 'new', 'XZ', FY, [chamfered(-X, X, t, t + U - M.panelGap, 1.5)], M.front); q.poly(b, 'cut', 'XZ', FY - 1, front, M.front + 2);
   q.box(b, 'join', -x, x, -.12, depth, t, t + M.tray);
   for (const s of sides) { q.box(b, 'join', s * x, s * (x - 10), depth - 1, D - 2.8, t, t + M.tray); q.box(b, 'cut', s * (x + 1), s * (XI - M.ledge - .8), -.1, 2.6, t - 1, t + 3); }
   q.poly(b, 'cut', 'XY', t - 1, floor, 4); q.look(b, color); return t + M.tray;
 };
-const fin = (q, b, x, z0, z1) => FINS && q.box(b, 'join', x - .42, x + .42, FY, -.1, z0 - .1, z1 + .1); // one-line prop, snaps out after printing
-const KX = [-76, -53, -30, -7];
-const keystone = (q, b, x, z) => { q.poly(b, 'cut', 'XZ', FY - 1, [[[x, z + 12], [x + M.key[0], z + 12], [x + M.key[0], z + 12 + M.key[1]], [x, z + 12 + M.key[1]]]], M.front + 2); q.box(b, 'cut', x - 2.6, x + M.key[0] + 2.6, FY + M.keyPanel, .5, z + 8.5, z + 34.8); };
+// Port opening with 45 degree shoulders: closed on every side, and the top is only a 4 mm bridge
+const port = (cx, w, z0, z1, d = 2.6) => { const h = w / 2, r = h - 2; return [[cx - h + d, z0 - d], [cx + h - d, z0 - d], [cx + h, z0], [cx + h, z1], [cx + 2, z1 + r], [cx - 2, z1 + r], [cx - h, z1], [cx - h, z0]]; };
+const switchPorts = z => [...Array.from({ length: 8 }, (_, k) => port(-55.3 + k * 15.8, 14.1, z + 11.6, z + 25.4)), ring(-71, z + 14.7, 2.2, 6)];
+const piPorts = z => [[10.2, 16.9], [29.1, 15.6], [47, 15.6]].map(([c, w]) => port(26.5 + c, w, z + 11.4, z + 28.4, 1.8));
+const KX = [0, 1, 2, 3, 4].map(i => -80.5 + i * 20.6);
+const keystone = (q, b, x, z) => { q.poly(b, 'cut', 'XZ', FY - 1, [[[x, z + 12], [x + M.key[0], z + 12], [x + M.key[0], z + 12 + M.key[1]], [x, z + 12 + M.key[1]]]], M.front + 2); q.box(b, 'cut', x - 1.9, x + M.key[0] + 1.9, FY + M.keyPanel, .5, z + 8.5, z + 34.8); };
 const network = (q, zs, zp, color) => {
-  let b = 'Switch insert', w = 77, t = zs + T0 + .05 + M.tray;
-  insert(q, b, zs, 107, color, [[[-w, t + .8], [w, t + .8], [w, t + 24], [-w, t + 24]]], honeycomb([-74, 74, 7, 100], 33.2, 4.5));
-  q.box(b, 'join', -60, 60, 102, 104.1, t - .1, t + 8); for (const s of sides) q.box(b, 'join', s * 79.5, s * 81.6, 30, 55, t - .1, t + 5);
-  for (const x of [-2, -1, 0, 1, 2].map(i => i * 25.7)) fin(q, b, x, t + .8, t + 24);
-  q.raw('REF Switch', 'new', -79, .4, t + .05 + LIFT, ...M.sw); q.look('REF Switch', '#2d5f93', .2);
-  for (let k = 0; k < 8; k++) { q.raw('REF Port ' + k, 'new', -60 + k * 15.4, -.2, t + 7 + LIFT, 12.5, .6, 11); q.look('REF Port ' + k, '#0c0d0f'); }
-  b = 'Pi insert'; const z = zp; t = insert(q, b, z, 92, color, [[[27.7, z + 10], [82.2, z + 10], [82.2, z + 29.2], [27.7, z + 29.2]]], [...honeycomb([-74, 22, 27, 88], 21.66, 3.5), chamfered(36, 73, 30, 76, 8)]);
-  for (const x of KX) keystone(q, b, x, z); fin(q, b, 55, z + 10, z + 29.2);
+  let b = 'Switch insert', t = zs + T0 + .05 + M.tray;
+  insert(q, b, zs, 107, color, switchPorts(zs), honeycomb([-74, 74, 7, 100], 33.2, 4.5));
+  q.box(b, 'join', -74, 74, 102, 104.1, t - .1, t + 5); // rear stop, below the power plug of the switch
+  for (const s of sides) { q.box(b, 'join', s * 79.5, s * 81.6, 30, 55, t - .1, t + 5); }
+  const zw = t + .05 + LIFT; q.raw('REF Switch', 'new', -79, .4, zw, ...M.sw); q.look('REF Switch', '#5b6168', .3);
+  for (let k = 0; k < 8; k++) { const x = -55.3 + k * 15.8; q.raw('REF Port ' + k, 'new', x - 6.45, -.05, zw + 8, 12.9, .44, 10); q.look('REF Port ' + k, '#0c0d0f'); q.raw('REF Led ' + k, 'new', x - 6.4, -.05, zw + 18.1, 3, .44, 2); q.look('REF Led ' + k, '#3fd07a'); }
+  b = 'Pi insert'; const z = zp; t = insert(q, b, z, 92, color, piPorts(z), [...honeycomb([-74, 22, 27, 88], 21.66, 3.5), chamfered(36, 73, 30, 76, 8)]);
+  for (const x of KX) keystone(q, b, x, z);
   for (const x of [30, 79]) for (const y of [24.3, 82.3]) { q.poly(b, 'join', 'XY', t - .1, [ring(x, y, 3.4, 16)], z + 10 - t + .05); q.poly(b, 'cut', 'XY', t - 4, [ring(x, y, 1.05, 10)], 10); }
-  q.raw('REF Pi', 'new', 26.5, .8, z + 10 + LIFT, 56, 85, 1.4); q.look('REF Pi', '#2f8a50'); q.raw('REF Cooler', 'new', 32, 20, z + 11.5 + LIFT, 42.5, 63.5, 13.7); q.look('REF Cooler', '#c9ced4', .6);
-  [28.8, 46.2, 65].forEach((x, k) => { q.raw('REF Usb ' + k, 'new', x, -2.2, z + 11.5 + LIFT, 15, 18, k === 2 ? 13.5 : 16); q.look('REF Usb ' + k, '#c3c8ce', .7, .3); });
+  q.raw('REF Pi', 'new', 26.5, .8, z + 10, 56, 85, 1.4); q.look('REF Pi', '#2f8a50'); q.raw('REF Cooler', 'new', 32, 20, z + 11.5, 42.5, 63.5, 13.7); q.look('REF Cooler', '#c9ced4', .6);
+  // Raspberry Pi 5 drawing: Ethernet 10.2, USB 29.1 and 47 mm from the USB-C edge, all 3 mm outside the board
+  [[10.2, 15.9, 13.5], [29.1, 14.6, 15.6], [47, 14.6, 15.6]].forEach(([c, w, h], k) => { q.raw('REF Usb ' + k, 'new', 26.5 + c - w / 2, -2.2, z + 11.5, w, 18, h); q.look('REF Usb ' + k, '#c3c8ce', .7, .3); q.raw('REF Hole ' + k, 'new', 26.5 + c - w / 2 + 1.6, -2.6, z + 13.2, w - 3.2, .35, h - 3.6); q.look('REF Hole ' + k, k ? '#2b66c4' : '#0c0d0f'); });
   KX.forEach((x, k) => { q.raw('REF Key ' + k, 'new', x + .4, FY - .6, z + 12.6, 14.1, 30, 18); q.look('REF Key ' + k, '#f4f4f2'); });
+  if (!A.plugs) return; // room for plugs and their boots, straight out from every connector
+  const plug = (n, ...a) => { q.raw('REF Plug ' + n, 'new', ...a); q.look('REF Plug ' + n, '#e0a020'); };
+  for (let k = 0; k < 8; k++) plug('s' + k, -55.3 + k * 15.8 - 6.2, -45, zw + 7, 12.4, 44.5, 12); plug('dc', -67, 101.6, zw + 8.6, 10, 40, 10);
+  plug('usbc', -4, 69, z + 11, 30, 12, 8); [10.2, 29.1, 47].forEach((c, k) => plug('p' + k, 26.5 + c - 6.8, -45, z + 13, 13.6, 42, 12)); KX.forEach((x, k) => { plug('kf' + k, x + 1, -45, z + 13.5, 12.9, 41.5, 14); plug('kb' + k, x + 1, 27.6, z + 13.5, 12.9, 38, 14); });
 };
-const door = (q, color) => { const b = 'Door', t = 34.05; q.poly(b, 'new', 'XZ', FY, [chamfered(-X, X, .4, R1 + 2)], M.front); q.poly(b, 'cut', 'XZ', FY - 1, honeycomb([-86, 86, 8.5, R1 - 5.7], 17.9, 3.4), M.front + 2); for (const s of sides) { q.box(b, 'join', s * 89.5, s * 77, -.12, 16, t, t + 2.4); q.box(b, 'cut', s * 90.5, s * (XI - M.ledge - .8), -.1, 2.6, t - 1, t + 3); } q.look(b, color); };
-const pc = (q, i, z) => { const y = 2.4 - (i === 1 || LIFT ? OUT : 0), a = z + T0 + .05 + LIFT; q.raw('REF PC ' + i, 'new', -89.5, y, a, ...M.pc); if (TALL) return; q.raw('REF Dark ' + i, 'new', -84, y - .8, a + 4, 62, .7, 26); q.raw('REF Red ' + i, 'new', 68, y - .8, a + 24, 13, .7, 4); q.raw('REF Ports ' + i, 'new', 10, y - .8, a + 9, 42, .7, 8); q.look('REF PC ' + i, '#555b63', .2); q.look(['REF Dark ' + i, 'REF Ports ' + i], '#101214'); q.look('REF Red ' + i, '#d02020'); };
+const door = (q, color) => { const b = 'Door', t = 34.05; q.poly(b, 'new', 'XZ', FY, [chamfered(-X, X, .4, R1 + 2, 1.5)], M.front); q.poly(b, 'cut', 'XZ', FY - 1, honeycomb([-86, 86, 8.5, R1 - 5.7], 17.9, 3.4), M.front + 2); for (const s of sides) { q.box(b, 'join', s * 89.5, s * 77, -.12, 16, t, t + 2.4); q.box(b, 'cut', s * 90.5, s * (XI - M.ledge - .8), -.1, 2.6, t - 1, t + 3); } q.look(b, color); };
+// Lenovo M900 (full red stripe) and M910q (short stripe): positions read from product photos, outer size from the data sheet
+const TINY = { M900: { red: [102, 107, 0, 34.5], power: 16.6, usb: [43.5, 86], jack: [58, 71] }, M910q: { red: [100.5, 107.5, 0, 21], power: 15.4, usb: [68, 85], jack: [40, 53] } };
+const pc = (q, i, z) => {
+  const y = 2.9 - (i === 1 || LIFT ? OUT : 0), a = z + T0 + .05 + LIFT, x = v => v - 89.5, m = TINY[i === 2 ? 'M900' : 'M910q'], n = 'REF PC ' + i, dark = 'REF Dark ' + i, red = 'REF Red ' + i;
+  q.raw(n, 'new', -89.5, y, a, M.pc[0], M.pc[1] - .5, M.pc[2]); q.look(n, '#2b2e32', .2); if (TALL) return;
+  const cells = []; for (let r = 0; r < 8; r++) for (let c = 0; c < 17; c++) { const u = x(110.4 + c * 4 + (r & 1) * 2), v = a + 3.2 + r * 4; if (u < 87.5) cells.push(ring(u, v, 1.45, 6)); }
+  q.box(dark, 'new', x(4), x(177), y - .15, y - .05, a + 1.6, a + 33); q.look(dark, '#060708');
+  const face = 'REF Face ' + i, mesh = 'REF Mesh ' + i, jacks = [...m.jack.map(u => ring(x(u), a + 11, 2.6, 14)), ...m.usb.map(u => [[x(u) - 6.7, a + 8.4], [x(u) + 6.7, a + 8.4], [x(u) + 6.7, a + 13.6], [x(u) - 6.7, a + 13.6]])];
+  q.box(face, 'new', x(0), x(m.red[0]), y - .5, y - .16, a, a + 34.5); q.poly(face, 'cut', 'XZ', y - 1, jacks, 1.5); q.look(face, '#2b2e32', .2);
+  q.box(mesh, 'new', x(m.red[1]), x(179), y - .5, y - .16, a, a + 34.5); q.poly(mesh, 'cut', 'XZ', y - 1, cells, 1.5); if (m.red[3] < 34) q.box(mesh, 'join', x(m.red[0]), x(m.red[1]) + .1, y - .5, y - .16, a + m.red[3], a + 34.5); q.look(mesh, '#3a3e44', .2);
+  q.box(red, 'new', x(m.red[0]), x(m.red[1]), y - .5, y - .16, a + m.red[2], a + m.red[3]); q.look(red, '#e0322d');
+  const b = 'REF Button ' + i; q.poly(b, 'new', 'XZ', y - 1, [ring(x(m.power), a + 11, 6.3, 24)], .5); q.look(b, '#15171a', .5, .3);
+};
 let nScrew = 0;
 const screw = (q, y, z, s) => { const b = 'M4 ' + ++nScrew; q.poly(b, 'new', 'YZ', s < 0 ? -X - 2.4 : X, [ring(y, z, 3.8, 16)], 2.4); q.poly(b, 'join', 'YZ', s < 0 ? -X - .1 : X - 9.9, [ring(y, z, 1.7, 12)], 10); q.look(b, '#a9b0b8', .8, .3); };
 
 export const assembly = () => {
   const q = builder(NAME), z = R1 + 2 * U, T = z + 3 * U;
-  frame(q, 'Lower frame', 0, R1, 2, BLACK); frame(q, 'Upper frame', z, 0, 3, WHITE); lid(q, T, BLACK); door(q, WHITE); network(q, z + U + LIFTSW, z + 2 * U, BLACK);
-  pc(q, 0, R1); pc(q, 1, R1 + U); pc(q, 2, z);
+  frame(q, 'Lower frame', 0, R1, 2, BLACK); frame(q, 'Upper frame', z, 0, 3, WHITE); lid(q, T, BLACK); door(q, BLACK);
+  if (A.slots) for (let i = 0; i < 5; i++) insert(q, 'Blank ' + i, R1 + i * U + LIFTSW, 107, BLACK, [], honeycomb([-74, 74, 22, 100], 33.2, 4.5)); // the blank insert in all five slots
+  else { network(q, z + U + LIFTSW, z + 2 * U, BLACK); pc(q, 0, R1); pc(q, 1, R1 + U); pc(q, 2, z); }
   for (const k of [z, T]) for (const s of sides) for (const y of YP) screw(q, y, k + 7, s);
   [-50, 0, 50].forEach((x, i) => { q.raw('REF Brick ' + i, 'new', x - 22, 40, 2.5, 44, 105, 28.5); q.look('REF Brick ' + i, '#17181a'); });
   q.save();
@@ -122,6 +143,7 @@ export const coupon = () => {
   frame(q, 'Test peg', 0, R1, 2, BLACK); keep(q, 'Test peg', [-X - 1, -80, -1, 24, z - 10, z + 20]);
   frame(q, 'Test pocket', z, 0, 3, WHITE); keep(q, 'Test pocket', [-X - 1, -80, -1, 24, z - 1, z + 24]);
   const b = 'Test keystone', t = insert(q, b, zp, 92, BLACK, [], []); keystone(q, b, KX[0], zp); keep(q, b, [-X - 1, -57, -5, 28, zp, zp + U]);
-  q.poly(b, 'join', 'XY', t - .1, [ring(-68, 18, 3.4, 16)], 4.8); q.poly(b, 'cut', 'XY', zp, [ring(-68, 18, 1.05, 10)], 12); q.save();
+  q.poly(b, 'join', 'XY', t - .1, [ring(-68, 18, 3.4, 16)], 4.8); q.poly(b, 'cut', 'XY', zp, [ring(-68, 18, 1.05, 10)], 12);
+  const e = 'Blank insert'; insert(q, e, 300, 107, BLACK, [], honeycomb([-74, 74, 22, 100], 33.2, 4.5)); q.save(); // starting point for your own 1U insert
 };
 assembly(); if (NAME === 'rack') coupon();

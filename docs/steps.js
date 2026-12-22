@@ -1,0 +1,22 @@
+// The ten assembly steps. The website and the paper manual are both made from this list.
+// Offsets in mm: x right, y back, z up. path = where the part comes from, ending in place. at = when, from 0 to 1.
+const all = (list, path, at) => Object.fromEntries(list.map(g => [g, { path, at }]));
+const screws = (from, at) => Object.fromEntries([0, 1, 2, 3].map(i => ['Screw ' + (from + i), { path: [[i < 2 ? -62 : 62, 0, 0], [0, 0, 0]], at }]));
+export const REST = [0, 0, 0];
+export const STEPS = [
+  { title: 'Rubber feet', text: 'Turn the lower frame over and stick one foot under each corner.', show: ['Lower frame'], move: all(['Feet'], [[0, 0, -48], REST], [.1, .8]), cam: { dir: [-.5, -.62, .78], at: [0, 95, 62], r: 172 }, page: true },
+  { title: 'Switch', text: 'Lower the switch into its panel, ports to the front.', show: ['Switch insert'], move: all(['Switch'], [[0, 0, 82], REST], [.1, .8]), cam: { dir: [-.5, .62, .8], at: [0, 88, 238], r: 142 }, page: true },
+  { title: 'Keystones', text: 'Click five keystone jacks in from behind.', show: ['Pi insert'], move: all(['Keys'], [[0, 74, 0], REST], [.1, .8]), cam: { dir: [-.62, .7, -.72], at: [0, 72, 262], r: 142 }, page: true },
+  { title: 'Raspberry Pi', text: 'Set the Pi down just behind the panel, slide it forward and fasten it with four M2.5 screws.', show: ['Pi insert', 'Keys'], move: { Pi: { path: [[0, 5, 74], [0, 5, 0], REST], at: [.05, .6] }, 'Small screws': { path: [[0, 0, 112], REST], at: [.6, 1] } }, cam: { dir: [-.55, .78, .76], at: [0, 82, 284], r: 142 } },
+  { title: 'Power bricks', text: 'Lay the bricks side by side at the bottom. Lead the cables out at the back.', show: ['Lower frame', 'Feet'], move: all(['Bricks'], [[0, 0, 200], REST], [.1, .85]), cam: { dir: [-.6, .62, .8], at: [0, 95, 118], r: 190 }, page: true },
+  { title: 'Upper frame', text: 'Set it on the four pegs. Drive in four M4 screws, two on each side.', show: ['Lower frame', 'Feet', 'Bricks'], move: { 'Upper frame': { path: [[0, 0, 74], REST], at: [.05, .55] }, ...screws(1, [.6, 1]) }, cam: { dir: [-.62, .4, .82], at: [0, 95, 178], r: 226 } },
+  { title: 'Lid', text: 'Same pegs, same screws. Four more, and the box is stiff.', show: ['Lower frame', 'Feet', 'Bricks', 'Upper frame', 'Screw 1', 'Screw 2', 'Screw 3', 'Screw 4'], move: { Lid: { path: [[0, 0, 74], REST], at: [.05, .55] }, ...screws(5, [.6, 1]) }, cam: { dir: [-.62, .44, .82], at: [0, 95, 180], r: 246 } },
+  { title: 'Three PCs', text: 'Lift the front over the small lip, push in, let it drop. No tools.', show: ['Lower frame', 'Feet', 'Bricks', 'Upper frame', 'Lid', ...Array.from({ length: 8 }, (_, i) => 'Screw ' + (i + 1))], move: Object.fromEntries([0, 1, 2].map(i => ['PC ' + i, { path: [[0, -225, 1.7], [0, 0, 1.7], REST], at: [.02 + i * .2, .56 + i * .2] }])), cam: { dir: [-.68, .32, .72], at: [0, -8, 150], r: 262 } },
+  { title: 'Two panels', text: 'The switch and the Pi go in the same way as the PCs.', show: null, move: { ...all(['Switch insert', 'Switch'], [[0, -225, 1.7], [0, 0, 1.7], REST], [.02, .65]), ...all(['Pi insert', 'Pi', 'Keys', 'Small screws'], [[0, -225, 1.7], [0, 0, 1.7], REST], [.3, .95]) }, cam: { dir: [-.68, .32, .72], at: [0, -8, 150], r: 262 } },
+  { title: 'Door', text: 'Hook it over the two front ledges. Done.', show: null, move: all(['Door'], [[0, -150, 1.7], [0, 0, 1.7], REST], [.1, .85]), cam: { dir: [-.52, .28, .84], at: [0, 40, 140], r: 240 } },
+];
+for (let i = 8; i < 10; i++) STEPS[i].show = [...STEPS[i - 1].show, ...Object.keys(STEPS[i - 1].move)];
+// Where every group goes when the finished rack is taken apart
+export const AWAY = { 'Lower frame': [0, 0, -60], Feet: [0, 0, -84], Bricks: [0, -40, -60], 'Upper frame': [0, 0, 70], Lid: [0, 0, 190], Door: [0, -170, -60], 'PC 0': [0, -215, -60], 'PC 1': [0, -215, -10], 'PC 2': [0, -215, 60], 'Switch insert': [0, -215, 110], Switch: [0, -150, 110], 'Pi insert': [0, -215, 160], Pi: [0, -190, 190], Keys: [0, -190, 160], 'Small screws': [0, -190, 215] };
+for (let i = 1; i < 9; i++) AWAY['Screw ' + i] = [(i - 1) % 4 < 2 ? -55 : 55, 0, i < 5 ? 70 : 190];
+export const along = (path, k) => { if (k <= 0) return path[0]; if (k >= 1) return path.at(-1); const len = path.slice(1).map((p, i) => Math.max(6, Math.hypot(...p.map((v, j) => v - path[i][j])))), sum = len.reduce((a, b) => a + b); let d = k * sum, i = 0; while (d > len[i]) d -= len[i++]; const f = d / len[i]; return path[i].map((v, j) => v + (path[i + 1][j] - v) * f); };

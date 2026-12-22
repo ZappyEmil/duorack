@@ -22,24 +22,24 @@ export const PARTS = [
   "time": "3 h 14 min"
  },
  {
-  "file": "4-door-white",
+  "file": "4-door-black",
   "name": "Door",
-  "color": "white",
-  "g": 22.7,
+  "color": "black",
+  "g": 22.78,
   "time": "1 h 33 min"
  },
  {
   "file": "5-switch-insert-black",
   "name": "Switch insert",
   "color": "black",
-  "g": 42.11,
-  "time": "2 h 25 min"
+  "g": 45.8,
+  "time": "2 h 35 min"
  },
  {
   "file": "6-pi-insert-black",
   "name": "Pi insert",
   "color": "black",
-  "g": 47.38,
-  "time": "2 h 42 min"
+  "g": 46.81,
+  "time": "2 h 45 min"
  }
 ];
