@@ -10,24 +10,24 @@ A printed desk rack for three Lenovo Tiny PCs, an 8-port switch, a Raspberry Pi 
 
 ## Print
 
-**[duorack-all-plates.3mf](print/duorack-all-plates.3mf)** has everything in one project, one plate per print. Open it in OrcaSlicer and print the plates in order: test coupon, switch insert, Pi insert, lower frame, lid, door, upper frame. Change from black to white before plate 7.
+**[duorack-all-plates.3mf](print/duorack-all-plates.3mf)** has everything in one project, one plate per print. Open it in OrcaSlicer and print the plates in order. The coupon and the switch insert come first, so a bad fit shows up before the long prints. Change from black to white before plate 7.
 
-The parts are nearly as big as the bed, so they cannot share plates. Or take them one by one:
+The parts are nearly as big as the bed, so they cannot share plates. The same parts as single files, with the same numbers:
 
 <!--TABLE-->
-| Print file | Colour | Weight | Time |
-|---|---|---:|---:|
-| [Test coupon](print/0-test-coupon.3mf) | any | 13.0 g | 1 h 2 min |
-| [Lower frame](print/1-lower-frame-black.3mf) | black | 139.9 g | 10 h 36 min |
-| [Upper frame](print/2-upper-frame-white.3mf) | white | 98.9 g | 7 h 58 min |
-| [Lid](print/3-lid-black.3mf) | black | 51.8 g | 3 h 14 min |
-| [Door](print/4-door-black.3mf) | black | 22.8 g | 1 h 33 min |
-| [Switch insert](print/5-switch-insert-black.3mf) | black | 45.8 g | 2 h 35 min |
-| [Pi insert](print/6-pi-insert-black.3mf) | black | 46.8 g | 2 h 45 min |
-| **Rack, without the coupon** | black 307 g, white 99 g | **406.0 g** | **28 h 41 min** |
+| Plate | Part | Colour | Weight | Time |
+|---:|---|---|---:|---:|
+| 1 | [Test coupon](print/1-test-coupon.3mf) | any | 13.0 g | 1 h 2 min |
+| 2 | [Switch insert](print/2-switch-insert-black.3mf) | black | 45.8 g | 2 h 35 min |
+| 3 | [Pi insert](print/3-pi-insert-black.3mf) | black | 46.8 g | 2 h 45 min |
+| 4 | [Lower frame](print/4-lower-frame-black.3mf) | black | 139.9 g | 10 h 36 min |
+| 5 | [Lid](print/5-lid-black.3mf) | black | 51.8 g | 3 h 14 min |
+| 6 | [Door](print/6-door-black.3mf) | black | 22.8 g | 1 h 33 min |
+| 7 | [Upper frame](print/7-upper-frame-white.3mf) | white | 98.9 g | 7 h 58 min |
+| | **Rack, without the coupon** | black 307 g, white 99 g | **406.0 g** | **28 h 41 min** |
 <!--/TABLE-->
 
-Sliced in OrcaSlicer for an Anycubic Kobra 2 Neo: PLA, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 15 % infill, 4 mm brim, no support. Weight includes the brim. Time is the slicer's estimate, so expect some difference on the printer. The settings are stored in each 3MF. Keep the parts turned the way they are in the file.
+Sliced in OrcaSlicer for an Anycubic Kobra 2 Neo: PLA, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 15 % infill, 4 mm brim, no support. Weight includes the brim. Time is the slicer's estimate, so expect some difference on the printer. The settings are stored in each 3MF. On another printer, choose your own printer and settings, or use the STL files in [`print/`](print). Keep the parts turned the way they are in the file.
 
 The largest parts need 211 × 197 mm of bed with the brim, and 170 mm of height.
 

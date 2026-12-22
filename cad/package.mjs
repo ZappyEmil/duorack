@@ -14,8 +14,8 @@ const F=p=>[p[2],p[0],p[1]],O=p=>p;
 const load=(n,r)=>[n,null0(read('build/stl/'+n.replace(/ /g,'_')+'.stl').map(q=>q.map(r)))];
 const plate=(name,parts)=>{const w=parts.reduce((s,[,t])=>s+bb(t)[1][0],0)+12*(parts.length-1);let x=110-w/2;tmf(parts.map(([n,t])=>{const s=bb(t)[1],o={n,t,x,y:110-s[1]/2};x+=s[0]+12;return o}),OUT+'/'+name+'.3mf');for(const[n,t]of parts)stl(t,OUT+'/'+name+(parts.length>1?'-'+n.split(' ')[1]:'')+'.stl')};
 fs.mkdirSync(OUT,{recursive:true});
-plate('0-test-coupon',[load('Test peg',O),load('Test pocket',O),load('Test keystone',O)]);
-plate('1-lower-frame-black',[load('Lower frame',O)]);plate('2-upper-frame-white',[load('Upper frame',O)]);plate('3-lid-black',[load('Lid',O)]);plate('4-door-black',[load('Door',F)]);plate('5-switch-insert-black',[load('Switch insert',O)]);plate('6-pi-insert-black',[load('Pi insert',O)]);plate('extra-blank-insert',[load('Blank insert',O)]);
+plate('1-test-coupon',[load('Test peg',O),load('Test pocket',O),load('Test keystone',O)]);
+plate('4-lower-frame-black',[load('Lower frame',O)]);plate('7-upper-frame-white',[load('Upper frame',O)]);plate('5-lid-black',[load('Lid',O)]);plate('6-door-black',[load('Door',F)]);plate('2-switch-insert-black',[load('Switch insert',O)]);plate('3-pi-insert-black',[load('Pi insert',O)]);plate('extra-blank-insert',[load('Blank insert',O)]);
 // Everything in one project, one plate per print, in the order that finds a bad fit first. Black first, so there is one filament change, by hand between two plates.
 const PLATES=[['1 Test coupon',['Test peg','Test pocket','Test keystone']],['2 Switch insert',['Switch insert']],['3 Pi insert',['Pi insert']],['4 Lower frame',['Lower frame']],['5 Lid',['Lid']],['6 Door',['Door']],['7 Upper frame, white',['Upper frame']]];
 const cols=Math.ceil(Math.sqrt(PLATES.length)),step=220*1.2,ob=[],pl=[];

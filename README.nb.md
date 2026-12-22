@@ -10,24 +10,26 @@ Et printet bordrack til tre Lenovo Tiny, en switch med 8 porter, en Raspberry Pi
 
 ## Print
 
-**[duorack-all-plates.3mf](print/duorack-all-plates.3mf)** har alt i ett prosjekt, med én plate per utskrift. Åpne den i OrcaSlicer og skriv ut platene i rekkefølge: prøvebit, switch-innsats, Pi-innsats, nedre ramme, lokk, luke, øvre ramme. Bytt fra svart til hvit før plate 7.
+**[duorack-all-plates.3mf](print/duorack-all-plates.3mf)** har alt i ett prosjekt, med én plate per utskrift. Åpne den i OrcaSlicer og skriv ut platene i rekkefølge. Prøvebiten og switch-innsatsen kommer først, så dårlig passform viser seg før de lange utskriftene. Bytt fra svart til hvit før plate 7.
 
-Delene er nesten like store som printplaten, så de kan ikke dele plate. Du kan også ta dem én og én:
+Delene er nesten like store som printplaten, så de kan ikke dele plate. De samme delene som enkeltfiler, med samme nummer:
 
 <!--TABLE-->
-| Fil | Farge | Vekt | Tid |
-|---|---|---:|---:|
-| [Prøvebit](print/0-test-coupon.3mf) | valgfri | 13,0 g | 1 t 2 min |
-| [Nedre ramme](print/1-lower-frame-black.3mf) | svart | 139,9 g | 10 t 36 min |
-| [Øvre ramme](print/2-upper-frame-white.3mf) | hvit | 98,9 g | 7 t 58 min |
-| [Lokk](print/3-lid-black.3mf) | svart | 51,8 g | 3 t 14 min |
-| [Luke](print/4-door-black.3mf) | svart | 22,8 g | 1 t 33 min |
-| [Switch-innsats](print/5-switch-insert-black.3mf) | svart | 45,8 g | 2 t 35 min |
-| [Pi-innsats](print/6-pi-insert-black.3mf) | svart | 46,8 g | 2 t 45 min |
-| **Racket, uten prøvebiten** | svart 307 g, hvit 99 g | **406,0 g** | **28 t 41 min** |
+| Plate | Del | Farge | Vekt | Tid |
+|---:|---|---|---:|---:|
+| 1 | [Prøvebit](print/1-test-coupon.3mf) | valgfri | 13,0 g | 1 t 2 min |
+| 2 | [Switch-innsats](print/2-switch-insert-black.3mf) | svart | 45,8 g | 2 t 35 min |
+| 3 | [Pi-innsats](print/3-pi-insert-black.3mf) | svart | 46,8 g | 2 t 45 min |
+| 4 | [Nedre ramme](print/4-lower-frame-black.3mf) | svart | 139,9 g | 10 t 36 min |
+| 5 | [Lokk](print/5-lid-black.3mf) | svart | 51,8 g | 3 t 14 min |
+| 6 | [Luke](print/6-door-black.3mf) | svart | 22,8 g | 1 t 33 min |
+| 7 | [Øvre ramme](print/7-upper-frame-white.3mf) | hvit | 98,9 g | 7 t 58 min |
+| | **Racket, uten prøvebiten** | svart 307 g, hvit 99 g | **406,0 g** | **28 t 41 min** |
 <!--/TABLE-->
 
-Slicet i OrcaSlicer for Anycubic Kobra 2 Neo: PLA, 0,4 mm dyse, 0,2 mm lag, 3 vegger, 15 % fyll, 4 mm brim, ingen støtte. Vekten er med brim. Tiden er slicerens anslag, så regn med litt avvik på printeren. Innstillingene ligger i 3MF-filene. Behold retningen delene har i filen.
+Slicet i OrcaSlicer for Anycubic Kobra 2 Neo: PLA, 0,4 mm dyse, 0,2 mm lag, 3 vegger, 15 % fyll, 4 mm brim, ingen støtte. Vekten er med brim. Tiden er slicerens anslag, så regn med litt avvik på printeren. Innstillingene ligger i 3MF-filene. Med en annen printer velger du din egen printer og egne innstillinger, eller bruker STL-filene i [`print/`](print). Behold retningen delene har i filen.
+
+De største delene trenger 211 × 197 mm av platen med brim, og 170 mm høyde.
 
 ## Kjøp
 
@@ -71,6 +73,9 @@ Hver enhet får én høydeenhet (1U, 44,45 mm). Bredden, 204 mm, er rackets egen
 
 - PC-en kan være opptil 180 mm bred og 37 mm høy med føtter. Sitter gummiføttene nærmere sidekanten enn ca. 6 mm, må de av.
 - Switchen er regnet som TP-Link TL-SG108E, 158 × 101 × 25 mm. Åpningene er plassert etter tegninger og bilder. Print switch-panelet før rammene, og hold switchen opp mot det.
+- Raspberry Pi 5 er regnet med Active Cooler, og de tre strømklossene med ca. 105 × 44 × 29 mm hver.
+
+Hele racket er 204 mm bredt, 193 mm dypt og 306 mm høyt.
 
 Trekk ut én PC om gangen. Med alle tre ute er racket nær å velte av seg selv. PLA mykner rundt 55–60 °C, så hold racket unna lukkede skap og direkte sol.
 
