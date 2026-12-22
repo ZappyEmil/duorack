@@ -10,6 +10,10 @@ A printed desk rack for three Lenovo Tiny PCs, an 8-port switch, a Raspberry Pi 
 
 ## Print
 
+**[duorack-all-plates.3mf](print/duorack-all-plates.3mf)** has everything in one project, one plate per print. Open it in OrcaSlicer and print the plates in order: test coupon, switch insert, Pi insert, lower frame, lid, door, upper frame. Change from black to white before plate 7.
+
+The parts are nearly as big as the bed, so they cannot share plates. Or take them one by one:
+
 <!--TABLE-->
 | Print file | Colour | Weight | Time |
 |---|---|---:|---:|

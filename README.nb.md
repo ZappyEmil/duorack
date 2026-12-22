@@ -10,6 +10,10 @@ Et printet bordrack til tre Lenovo Tiny, en switch med 8 porter, en Raspberry Pi
 
 ## Print
 
+**[duorack-all-plates.3mf](print/duorack-all-plates.3mf)** har alt i ett prosjekt, med én plate per utskrift. Åpne den i OrcaSlicer og skriv ut platene i rekkefølge: prøvebit, switch-innsats, Pi-innsats, nedre ramme, lokk, luke, øvre ramme. Bytt fra svart til hvit før plate 7.
+
+Delene er nesten like store som printplaten, så de kan ikke dele plate. Du kan også ta dem én og én:
+
 <!--TABLE-->
 | Fil | Farge | Vekt | Tid |
 |---|---|---:|---:|
