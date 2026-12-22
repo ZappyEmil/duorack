@@ -27,8 +27,12 @@ All numbers are in mm. x is width from the middle, y is depth from the front, z 
 | Tray depth | as needed, 107 on the switch |
 | Two runners to the rear ledges, width | 10 |
 | Runners end at depth | 187.2 |
+| Side ribs, x from the middle, height above the tray | 82.4 to 83.66, 8 |
+| Highest point behind the panel, above the slot | 42.3 |
 
 The bottom of the panel is level with the underside of the tray. The tray rests on four ledges, 6 mm wide. The front ledges have a lip, 1.5 high and 2 deep. The tray needs a notch over each lip: everything outside x = ±83.7, from the panel and 2.6 back.
+
+Keep the ribs along the runners and behind the tray, and the gussets in the corners. Without them a 1.8 mm tray sags under half a kilo and the panel bends when you push in a plug. With them a tray carries 1 kg.
 
 The gap of 2.1 is what lets you lift a panel over the lip without hitting the one above. Do not fill it.
 
@@ -43,7 +47,7 @@ The gap of 2.1 is what lets you lift a panel over the lip without hitting the on
 | M4×10 screw from the side | 7 above the joint |
 | Hole in the pocket / in the peg | 4.4 / 3.6 |
 
-Any frame with these pegs on top and these pockets below fits between the two frames or under the lid. A taller rack tips more easily, so check that before you build higher.
+Any frame with these pegs on top and these pockets below fits between the two frames or under the lid. A frame with an open back does not stop sideways sway, so keep the frame with the arch on top. A taller rack tips more easily, so check that before you build higher.
 
 ## Printing
 

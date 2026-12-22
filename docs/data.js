@@ -4,29 +4,29 @@ export const PARTS = [
   "file": "2-switch-insert-black",
   "name": "Switch insert",
   "color": "black",
-  "g": 45.8,
-  "time": "2 h 35 min"
+  "g": 50.75,
+  "time": "2 h 59 min"
  },
  {
   "file": "3-pi-insert-black",
   "name": "Pi insert",
   "color": "black",
-  "g": 46.81,
-  "time": "2 h 45 min"
+  "g": 55.24,
+  "time": "3 h 17 min"
  },
  {
   "file": "4-lower-frame-black",
   "name": "Lower frame",
   "color": "black",
-  "g": 139.89,
-  "time": "10 h 36 min"
+  "g": 150.65,
+  "time": "11 h 6 min"
  },
  {
   "file": "5-lid-black",
   "name": "Lid",
   "color": "black",
-  "g": 51.82,
-  "time": "3 h 14 min"
+  "g": 55.97,
+  "time": "3 h 27 min"
  },
  {
   "file": "6-door-black",
@@ -39,7 +39,7 @@ export const PARTS = [
   "file": "7-upper-frame-white",
   "name": "Upper frame",
   "color": "white",
-  "g": 98.9,
-  "time": "7 h 58 min"
+  "g": 107.33,
+  "time": "8 h 47 min"
  }
 ];

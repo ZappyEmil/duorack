@@ -6,7 +6,7 @@ Et printet bordrack til tre Lenovo Tiny, en switch med 8 porter, en Raspberry Pi
 
 ![DuoRack ferdig montert](docs/img/front.jpg)
 
-> **Nytt design, ikke printet ennå.** Alt under kommer fra 3D-modellen, sliceren og håndberegning. Print prøvebiten først.
+> **Nytt design, ikke printet ennå.** Alt under kommer fra 3D-modellen, sliceren og beregning. Print prøvebiten først.
 
 ## Print
 
@@ -17,14 +17,14 @@ Delene er nesten like store som printplaten, så de kan ikke dele plate. De samm
 <!--TABLE-->
 | Plate | Del | Farge | Vekt | Tid |
 |---:|---|---|---:|---:|
-| 1 | [Prøvebit](print/1-test-coupon.3mf) | valgfri | 13,0 g | 1 t 2 min |
-| 2 | [Switch-innsats](print/2-switch-insert-black.3mf) | svart | 45,8 g | 2 t 35 min |
-| 3 | [Pi-innsats](print/3-pi-insert-black.3mf) | svart | 46,8 g | 2 t 45 min |
-| 4 | [Nedre ramme](print/4-lower-frame-black.3mf) | svart | 139,9 g | 10 t 36 min |
-| 5 | [Lokk](print/5-lid-black.3mf) | svart | 51,8 g | 3 t 14 min |
+| 1 | [Prøvebit](print/1-test-coupon.3mf) | valgfri | 14,4 g | 1 t 5 min |
+| 2 | [Switch-innsats](print/2-switch-insert-black.3mf) | svart | 50,8 g | 2 t 59 min |
+| 3 | [Pi-innsats](print/3-pi-insert-black.3mf) | svart | 55,2 g | 3 t 17 min |
+| 4 | [Nedre ramme](print/4-lower-frame-black.3mf) | svart | 150,7 g | 11 t 6 min |
+| 5 | [Lokk](print/5-lid-black.3mf) | svart | 56,0 g | 3 t 27 min |
 | 6 | [Luke](print/6-door-black.3mf) | svart | 22,8 g | 1 t 33 min |
-| 7 | [Øvre ramme](print/7-upper-frame-white.3mf) | hvit | 98,9 g | 7 t 58 min |
-| | **Racket, uten prøvebiten** | svart 307 g, hvit 99 g | **406,0 g** | **28 t 41 min** |
+| 7 | [Øvre ramme](print/7-upper-frame-white.3mf) | hvit | 107,3 g | 8 t 47 min |
+| | **Racket, uten prøvebiten** | svart 335 g, hvit 107 g | **442,7 g** | **31 t 8 min** |
 <!--/TABLE-->
 
 Slicet i OrcaSlicer for Anycubic Kobra 2 Neo: PLA, 0,4 mm dyse, 0,2 mm lag, 3 vegger, 15 % fyll, 4 mm brim, ingen støtte. Vekten er med brim. Tiden er slicerens anslag, så regn med litt avvik på printeren. Innstillingene ligger i 3MF-filene. Med en annen printer velger du din egen printer og egne innstillinger, eller bruker STL-filene i [`print/`](print). Behold retningen delene har i filen.
@@ -52,11 +52,11 @@ Er noe for trangt eller for løst, endrer du `gap`, `m4tap` eller `key` i [`cad/
 
 [Bildemanualen](docs/manual/duorack-manual.pdf) viser de samme stegene uten ord.
 
-1. Fest de fire gummiføttene under den nedre rammen.
+1. Fest de fire gummiføttene under den nedre rammen, så langt ut i hjørnene som mulig. Da velter racket mindre lett.
 2. Senk switchen ned i panelet sitt, med portene frem.
 3. Klikk de fem keystone-kontaktene inn i Pi-panelet bakfra.
 4. Sett Pi-en ned rett bak panelet, skyv den frem og fest den med fire M2,5-skruer.
-5. Legg strømklossene i den nedre rammen. Før kablene ut bak.
+5. Legg strømklossene i den nedre rammen. Før kablene ut gjennom de tre åpningene bak. En strømplugg på 28 × 20 mm går gjennom.
 6. Sett den øvre rammen på de fire tappene. Skru inn fire M4-skruer fra sidene.
 7. Sett lokket på tappene. Fire skruer til.
 8. Løft fronten på hver PC over den lille leppa, skyv inn og senk.
@@ -77,6 +77,6 @@ Hver enhet får én høydeenhet (1U, 44,45 mm). Bredden, 204 mm, er rackets egen
 
 Hele racket er 204 mm bredt, 193 mm dypt og 306 mm høyt.
 
-Trekk ut én PC om gangen. Med alle tre ute er racket nær å velte av seg selv. PLA mykner rundt 55–60 °C, så hold racket unna lukkede skap og direkte sol.
+Trekk ut én PC om gangen. Med alle tre ute kan racket velte av seg selv. Hold igjen med en hånd når du setter inn en plugg, og legg ikke mer enn en halv kilo på lokket. PLA mykner rundt 55–60 °C, så hold racket unna lukkede skap og direkte sol.
 
 Kontroller og byggesteg står i den [engelske versjonen](README.md#checks).

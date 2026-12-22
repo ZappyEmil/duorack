@@ -4,7 +4,7 @@ import { PARTS } from './data.js';
 
 const $ = s => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), part = (s, a, b) => clamp((s - a) / (b - a)), ease = k => k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2, mix = (a, b, k) => a + (b - a) * k;
 const TEXT = {
-  'Lower frame': 'Room for the power bricks at the bottom, two PCs above. Prints standing, in one piece.', 'Upper frame': 'Three units. The four corner posts are U-shaped, which keeps them stiff with little plastic.', Lid: 'Locks the top of the frame and works as a shallow tray.',
+  'Lower frame': 'Room for the power bricks at the bottom, two PCs above. The wall behind the bricks keeps the rack from swaying.', 'Upper frame': 'Three units. The four corner posts are U-shaped, and the arch at the back keeps the rack from swaying.', Lid: 'Locks the top of the frame. Fine for light things, up to half a kilo.',
   Door: 'Covers the cable room and lets air in. Lifts off by hand.', 'Switch insert': 'A closed one-unit panel with eight port openings and a tray for the switch.', 'Pi insert': 'Five keystone openings and a Raspberry Pi on four small posts, behind one panel.',
 };
 $('#steps').innerHTML = STEPS.map((s, i) => `<li data-beat="${i}"><div class="wrap"><div><b aria-hidden="true">${i + 1}</b><h3>${s.title}</h3><p>${s.text}</p></div></div></li>`).join('');

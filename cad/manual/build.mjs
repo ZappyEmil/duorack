@@ -28,7 +28,7 @@ for (let i = 0; i < 10; i++) A['s' + (i + 1)] = await stepShot(i, { spots: S[i],
 A.peg = await shot(cp, { show: ['Test peg', 'Test pocket'], tint: ['Test pocket'], pos: { 'Test pocket': [0, 0, 20] }, cam: { dir: [-.75, .3, .6], at: [-91, 12, 168], r: 33 }, spots: [[-91, 12, 206], [-128, 12, 162.6], [-103, 12, 162.6]], line: 2.6 });
 const K = [-80.5, -59.9, -39.3, -18.7, 1.9].map(x => x + 7.5), PCZ = [66.7, 111.15, 155.6].map(z => z + 20), P8 = k => [-55.3 + k * 15.8, -3, 218];
 A.back = await shot(main, { cam: { dir: [.12, .1, -1], at: [0, 190, 150], r: 176 }, spots: [...PCZ.map(z => [60, 190, z]), ...K.map(x => [x, 60, 266]), [-100, 190, 266]] });
-A.front = await shot(main, { cam: { dir: [-.08, .08, 1], at: [0, 0, 150], r: 176 }, spots: [...K.map(x => [x, -3, 266]), ...[0, 1, 2, 3, 7].map(P8), [36.7, -3, 262]] });
+A.front = await shot(main, { cam: { dir: [-.08, .08, 1], at: [0, 0, 150], r: 176 }, spots: [...K.map(x => [x, -3, 266]), ...[0, 1, 2, 3, 7].map(P8), [35.2, -3, 262]] });
 A.rear = await shot(main, { show: ['Lower frame', 'Feet', 'Bricks'], tint: ['Bricks'], cam: { dir: [.62, .5, -.8], at: [0, 95, 78], r: 158 }, spots: [-50, 0, 50].flatMap(x => [[x, 144, 16], [x, 250, 4]]) });
 A.blank = await shot(cp, { show: ['Blank insert'], cam: { dir: [-.5, .55, .8], at: [0, 80, 318], r: 104 }, w: 800, h: 560 });
 
@@ -45,7 +45,7 @@ const pages = [
   // 1 cover
   `<h1>DuoRack</h1>${fig(A.cover, 20, 60, 170)}${svg(10, 200, 190, 85, nut(150, 400, 1.75, { mood: 'joy', R: [62, -112], L: [-46, -44] }) + bolt(795, 400, 1.75, { mood: 'happy', L: [-34, -66], R: [32, -26] }))}`,
   // 2 do and don't
-  both(0, (x, y) => fig(A.big, x + 25, y + 3, 56) + svg(x, y, 88, 62, nut(66, 292, 1, { mood: 'sad', L: [-30, -112], R: [30, -112] }) + say(66, 50, '10 h', 34)), (x, y) => fig(A.coupon, x + 28, y + 4, 54) + svg(x, y, 88, 62, nut(70, 292, 1, { mood: 'joy', R: [56, -96] }) + say(66, 50, '1 h', 34)))
+  both(0, (x, y) => fig(A.big, x + 25, y + 3, 56) + svg(x, y, 88, 62, nut(66, 292, 1, { mood: 'sad', L: [-30, -112], R: [30, -112] }) + say(66, 50, '11 h', 34)), (x, y) => fig(A.coupon, x + 28, y + 4, 54) + svg(x, y, 88, 62, nut(70, 292, 1, { mood: 'joy', R: [56, -96] }) + say(66, 50, '1 h', 34)))
   + both(1, (x, y) => fig(A.tip, x + 14, y + 2, 58, '', 'transform:rotate(-13deg);transform-origin:20% 90%') + svg(x, y, 88, 62, bolt(396, 294, .95, { mood: 'wow', L: [-30, -92], R: [30, -92] })), (x, y) => fig(A.one, x + 12, y + 3, 57) + svg(x, y, 88, 62, bolt(394, 294, .95, { mood: 'happy' })))
   + both(2, (x, y) => fig(A.sq, x + 25, y + 7, 53, '', 'transform:skewX(-9deg) scaleY(.86);transform-origin:50% 100%') + svg(x, y, 88, 62, sun(66, 66, 1) + nut(66, 292, .92, { mood: 'sad' }) + `<path d="M112 172q8 14 0 18q-8 -4 0 -18" fill="#fff" stroke="${INK}" stroke-width="4"/>`), (x, y) => fig(A.sq, x + 27, y + 3, 55) + svg(x, y, 88, 62, nut(68, 292, 1, { mood: 'happy' }) + say(66, 56, '&lt; 45 °C', 30)))
   + both(3, (x, y) => svg(x, y, 88, 62, `<g transform="translate(12 24) scale(2.1)">` + screwMM(0, 0, 4, 12, 7, 4) + `<path d="M4 6H16M4 4.6V7.4M16 4.6V7.4" stroke="${INK}" stroke-width=".4" fill="none"/></g>`, '0 0 88 62') + svg(x, y, 88, 62, say(164, 236, '12 mm', 40) + bolt(370, 292, 1, { mood: 'sad' })), (x, y) => svg(x, y, 88, 62, `<g transform="translate(12 24) scale(2.1)">` + screwMM(0, 0, 4, 10, 7, 4) + `<path d="M4 6H14M4 4.6V7.4M14 4.6V7.4" stroke="${INK}" stroke-width=".4" fill="none"/></g>`, '0 0 88 62') + svg(x, y, 88, 62, say(154, 236, '10 mm', 40) + bolt(370, 292, 1, { mood: 'joy', L: [-32, -84], R: [32, -84] }))),

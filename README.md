@@ -6,7 +6,7 @@ A printed desk rack for three Lenovo Tiny PCs, an 8-port switch, a Raspberry Pi 
 
 ![DuoRack, assembled](docs/img/front.jpg)
 
-> **New design, not printed yet.** Everything below comes from the 3D model, the slicer and hand calculation. Print the test coupon first.
+> **New design, not printed yet.** Everything below comes from the 3D model, the slicer and calculation. Print the test coupon first.
 
 ## Print
 
@@ -17,14 +17,14 @@ The parts are nearly as big as the bed, so they cannot share plates. The same pa
 <!--TABLE-->
 | Plate | Part | Colour | Weight | Time |
 |---:|---|---|---:|---:|
-| 1 | [Test coupon](print/1-test-coupon.3mf) | any | 13.0 g | 1 h 2 min |
-| 2 | [Switch insert](print/2-switch-insert-black.3mf) | black | 45.8 g | 2 h 35 min |
-| 3 | [Pi insert](print/3-pi-insert-black.3mf) | black | 46.8 g | 2 h 45 min |
-| 4 | [Lower frame](print/4-lower-frame-black.3mf) | black | 139.9 g | 10 h 36 min |
-| 5 | [Lid](print/5-lid-black.3mf) | black | 51.8 g | 3 h 14 min |
+| 1 | [Test coupon](print/1-test-coupon.3mf) | any | 14.4 g | 1 h 5 min |
+| 2 | [Switch insert](print/2-switch-insert-black.3mf) | black | 50.8 g | 2 h 59 min |
+| 3 | [Pi insert](print/3-pi-insert-black.3mf) | black | 55.2 g | 3 h 17 min |
+| 4 | [Lower frame](print/4-lower-frame-black.3mf) | black | 150.7 g | 11 h 6 min |
+| 5 | [Lid](print/5-lid-black.3mf) | black | 56.0 g | 3 h 27 min |
 | 6 | [Door](print/6-door-black.3mf) | black | 22.8 g | 1 h 33 min |
-| 7 | [Upper frame](print/7-upper-frame-white.3mf) | white | 98.9 g | 7 h 58 min |
-| | **Rack, without the coupon** | black 307 g, white 99 g | **406.0 g** | **28 h 41 min** |
+| 7 | [Upper frame](print/7-upper-frame-white.3mf) | white | 107.3 g | 8 h 47 min |
+| | **Rack, without the coupon** | black 335 g, white 107 g | **442.7 g** | **31 h 8 min** |
 <!--/TABLE-->
 
 Sliced in OrcaSlicer for an Anycubic Kobra 2 Neo: PLA, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 15 % infill, 4 mm brim, no support. Weight includes the brim. Time is the slicer's estimate, so expect some difference on the printer. The settings are stored in each 3MF. On another printer, choose your own printer and settings, or use the STL files in [`print/`](print). Keep the parts turned the way they are in the file.
@@ -54,11 +54,11 @@ If something is too tight or too loose, change `gap`, `m4tap` or `key` in [`cad/
 
 The [picture manual](docs/manual/duorack-manual.pdf) shows the same steps without words.
 
-1. Stick the four rubber feet under the lower frame.
+1. Stick the four rubber feet under the lower frame, as far out in the corners as they go. That makes it harder to tip.
 2. Lower the switch into its panel, ports to the front.
 3. Click the five keystones into the Pi panel from behind.
 4. Set the Pi down just behind the panel, slide it forward and fasten it with four M2.5 screws.
-5. Lay the power bricks in the lower frame. Lead the cables out at the back.
+5. Lay the power bricks in the lower frame. Lead the cables out through the three openings at the back. A mains plug of 28 × 20 mm passes.
 6. Set the upper frame on the four pegs. Drive in four M4 screws from the sides.
 7. Set the lid on its pegs. Four more screws.
 8. Lift the front of each PC over the small lip, push it in and lower it.
@@ -85,13 +85,17 @@ Measure your PC before you print the frames. If its rubber feet sit less than ab
 | Parts moved along their assembly path | 101 positions, no collision |
 | Rack assembled, with every cable plugged in, PCs or panels lifted, a PC pulled out, or PCs with tall feet | no collision |
 | Blank insert in all five slots | no collision |
-| Lasting stress in PLA | about 0.7 MPa, design limit 3 MPa |
-| 20 N push sideways at the top | about 0.3 mm movement |
-| Forward pull that tips the loaded rack | about 17 N (1.7 kg) at the top |
+| Lasting stress in PLA, all equipment in place | about 3 MPa in the floor under the bricks, 1.4 MPa under the switch. Design limit 3 MPa |
+| 20 N (2 kg) push sideways at the top | about 2 mm movement |
+| 20 N plug pushed into the middle keystone | the panel gives 1.1 mm |
+| Forward pull that tips the loaded rack | about 16 N (1.6 kg) at the top |
+| Things on the lid | up to 0.5 kg |
 
 The openings for the switch and the Pi are placed from drawings and photos, not from a test fit. Print the switch panel before the frames and hold your switch up to it.
 
-Pull out one PC at a time. With all three out, the rack nearly tips by itself. PLA softens near 55–60 °C, so keep the rack out of closed cabinets and direct sun.
+The strength numbers come from a finite element calculation on the print files. It treats the screwed joints as solid, so a real rack gives a little more. Sideways sway was 1.7 mm on the normal grid and 2.1 mm on a finer one.
+
+Pull out one PC at a time. With all three out, the rack can tip by itself. Hold the rack with one hand when you push in a plug. PLA softens near 55–60 °C, so keep the rack out of closed cabinets and direct sun.
 
 ## Change the design
 
@@ -102,8 +106,8 @@ cd cad
 export SOLIDCRAFT=/path/to/solidcraft-cli   # not needed if it is on PATH
 bash check.sh        # build and look for overlaps
 node motion.mjs      # move every part along its assembly path
-node structure.mjs   # strength and tipping estimates
 bash export.sh       # STL, STEP, 3MF and the web model
+node structure.mjs   # strength, sway and tipping, about a minute
 node manual/build.mjs    # picture manual, needs Chrome and puppeteer-core
 node manual/pictures.mjs # loading drawing, share picture and animation, also needs gifenc
 node overhang.mjs    # bridges the printer has to span

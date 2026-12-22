@@ -25,8 +25,8 @@ export class Rack {
   // Rubber feet and the four M2.5 screws are bought parts that the CAD file leaves out
   extras(parent, list) {
     const cyl = (name, rad, h, x, y, z, color) => { const g = new T.CylinderGeometry(rad, rad, h, 24); g.rotateX(Math.PI / 2); g.translate(x, y, z + h / 2); const m = new T.Mesh(g, new T.MeshStandardMaterial({ color, roughness: .8 })); m.name = name; parent.add(m); list.push(m); };
-    for (const x of [-90, 90]) for (const y of [13, 177]) cyl('Feet', 6, 3, x, y, -3, '#16181a');
-    for (const x of [30, 79]) for (const y of [24.3, 82.3]) { cyl('Small screws', 2, 1.7, x, y, 255.95, '#b7bdc4'); cyl('Small screws', 1.1, 5, x, y, 251, '#b7bdc4'); }
+    for (const x of [-94, 94]) for (const y of [7, 183]) cyl('Feet', 6, 3, x, y, -3, '#16181a');
+    for (const x of [28.5, 77.5]) for (const y of [24.3, 82.3]) { cyl('Small screws', 2, 1.7, x, y, 255.95, '#b7bdc4'); cyl('Small screws', 1.1, 5, x, y, 251, '#b7bdc4'); }
   }
   dress(m) {
     const name = m.name.replaceAll('_', ' '), g = groupOf(name), printed = g in PRINTED && !/^REF/.test(name), dark = /^REF (Dark|Hole|Port)/.test(name), old = m.material;
