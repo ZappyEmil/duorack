@@ -78,6 +78,8 @@ Cables: each PC goes from its back into the back of a keystone, and a short patc
 
 Measure your PC before you print the frames. If its rubber feet sit less than about 6 mm from the side edge, take them off. The rack is 204 mm wide, 193 mm deep and 306 mm tall. Every device gets one unit of height (1U, 44.45 mm). The width is the rack’s own, so panels made for 10-inch racks do not fit. To make your own panel, start with the [blank insert](print/extra-blank-insert.stl) and the measurements in [MODULES.md](MODULES.md).
 
+Version 2 will add rings that make the rack taller. Try the [planner](https://zappyemil.github.io/duorack/v2/). It is a prototype, and the new parts have no print files yet.
+
 ## Checks
 
 | Check | Result |

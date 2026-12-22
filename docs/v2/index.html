@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Plan your stack | DuoRack V2 prototype</title>
+<meta name="description" content="Prototype planner for DuoRack V2: pick the number of slots and the panels, see height, filament, time and stability.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../vendor/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="planner.css">
+<script type="module" src="planner.js"></script>
+</head>
+<body>
+<a class="skip" href="#plan">Skip to the planner</a>
+<header class="wrap top"><a class="mark" href="../">DuoRack</a><nav aria-label="Main"><a href="../">Version 1</a></nav></header>
+<main class="planner">
+  <div class="view" id="view" role="img" aria-label="The rack you have planned, in 3D"></div>
+  <div class="panel" id="plan">
+    <h1>Plan your stack</h1>
+    <p>Version 2 adds rings between the frames you already have. It is a prototype: nothing here is printed yet, and the new parts have no print files.</p>
+    <fieldset class="count"><legend>Slots</legend><div class="seg" id="count"></div><p class="hint" id="what"></p></fieldset>
+    <fieldset class="slots"><legend>What goes where</legend><ol id="slots" reversed></ol><p class="hint">PCs do not fit in the two top slots, because the arch behind them blocks the cables.</p></fieldset>
+    <dl id="facts" aria-live="polite"></dl>
+    <h2>Print these</h2>
+    <ul class="parts" id="parts"></ul>
+  </div>
+</main>
+</body>
+</html>
