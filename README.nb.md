@@ -42,7 +42,7 @@ Er noe for trangt eller for løst, endrer du `gap`, `m4tap` eller `key` i [`cad/
 
 ## Montering
 
-![DuoRack tatt fra hverandre](docs/img/open.jpg)
+![De ti monteringsstegene, tegnet etter hverandre](docs/img/assembly.gif)
 
 [Bildemanualen](docs/manual/duorack-manual.pdf) viser de samme stegene uten ord.
 

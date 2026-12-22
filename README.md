@@ -46,7 +46,7 @@ If something is too tight or too loose, change `gap`, `m4tap` or `key` in [`cad/
 
 ## Assemble
 
-![DuoRack, taken apart](docs/img/open.jpg)
+![The ten assembly steps, drawn one after the other](docs/img/assembly.gif)
 
 The [picture manual](docs/manual/duorack-manual.pdf) shows the same steps without words.
 
@@ -100,7 +100,8 @@ bash check.sh        # build and look for overlaps
 node motion.mjs      # move every part along its assembly path
 node structure.mjs   # strength and tipping estimates
 bash export.sh       # STL, STEP, 3MF and the web model
-node manual/build.mjs # picture manual, needs Chrome and puppeteer-core
+node manual/build.mjs    # picture manual, needs Chrome and puppeteer-core
+node manual/pictures.mjs # loading drawing, share picture and animation, also needs gifenc
 node overhang.mjs    # bridges the printer has to span
 ```
 

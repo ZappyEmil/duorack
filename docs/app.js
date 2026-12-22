@@ -10,11 +10,16 @@ const TEXT = {
 $('#steps').innerHTML = STEPS.map((s, i) => `<li data-beat="${i}"><div class="wrap"><div><b aria-hidden="true">${i + 1}</b><h3>${s.title}</h3><p>${s.text}</p></div></div></li>`).join('');
 for (const li of $('#steps').children) li.classList.add('beat');
 const PAGES = ['Cover', 'Do and don’t', 'Parts and tools', 'Steps 1 and 2', 'Steps 3 and 4', 'Step 5', 'Step 6', 'Step 7', 'Step 8', 'Steps 9 and 10', 'Cables', 'Back cover'], strip = $('#pages');
-strip.innerHTML = PAGES.map((t, i) => `<img src="manual/page-${String(i + 1).padStart(2, '0')}.webp" width="1072" height="1516" loading="lazy" alt="Manual, page ${i + 1}: ${t}">`).join('');
+strip.innerHTML = PAGES.map((t, i) => `<a href="manual/duorack-manual.pdf#page=${i + 1}"><img src="manual/page-${String(i + 1).padStart(2, '0')}.webp" width="1072" height="1516" loading="lazy" alt="Manual, page ${i + 1}: ${t}"></a>`).join('');
 const flip = d => strip.scrollBy({ left: d * (strip.children[1].offsetLeft - strip.children[0].offsetLeft), behavior: calm ? 'auto' : 'smooth' }); $('#prev').onclick = () => flip(-1); $('#next').onclick = () => flip(1);
+// Count the pages in view and stop the buttons at both ends
+const count = () => { const v = strip.getBoundingClientRect(), seen = [...strip.children].flatMap((a, i) => { const b = a.getBoundingClientRect(); return b.left >= v.left - 4 && b.right <= v.right + 4 ? [i + 1] : []; }), ends = [strip.scrollLeft < 4, strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 4], btn = [$('#prev'), $('#next')], text = seen.length > 1 ? `Pages ${seen[0]} to ${seen.at(-1)} of ${PAGES.length}` : seen.length ? `Page ${seen[0]} of ${PAGES.length}` : '';
+  btn.forEach((b, i) => { if (ends[i] && document.activeElement === b) btn[1 - i].focus({ preventScroll: true }); b.disabled = ends[i]; }); if ($('#where').textContent !== text) $('#where').textContent = text; };
+let wait; strip.addEventListener('scroll', () => { clearTimeout(wait); wait = setTimeout(count, 120); }, { passive: true }); new ResizeObserver(count).observe(strip);
 const price = $('#price'), grams = PARTS.reduce((s, p) => s + p.g, 0), cost = () => $('#sum').textContent = `= ${(grams * (+price.value || 0) / 1000).toFixed(0)} for the whole rack`; price.addEventListener('input', cost); cost();
 
 const HERO = { dir: [-.5, .27, .84], at: [0, 95, 150], r: 208 }, PLAY = { dir: [-.55, .3, .8], at: [0, 80, 150], r: 226 };
+const CAM = STEPS.map(s => ({ ...s.cam, r: s.cam.r * 1.08 })); // a little air around the drawing
 const blend = (a, b, k) => ({ dir: a.dir.map((v, i) => mix(v, b.dir[i], k)), at: a.at.map((v, i) => mix(v, b.at[i], k)), r: mix(a.r, b.r, k) });
 
 const start = async () => {
@@ -49,21 +54,21 @@ const start = async () => {
       const e = place(t), k = calm ? +(s > .2) : part(s, .06, .42); if (drawJob) { const q = calm ? 1 : clamp((t - drawJob[2]) / 1500); drawn = mix(drawJob[0], drawJob[1], q); if (q === 1) drawJob = null; } R.print(Math.min(k, drawn));
       R.sx = wide ? .04 : 0; R.sy = wide ? .05 : .13;
       if (k >= 1 && !playing) { playing = true; R.look(PLAY); orbit.target.copy(R.t); orbit.enabled = true; story.dataset.play = ''; } else if (k < .9 && playing) leave();
-      if (playing) { R.c.zoom = 1 / (1 + .75 * e); R.frame(); orbit.update(); } else { R.c.zoom = 1; R.look(blend(STEPS[9].cam, PLAY, ease(part(s, 0, .3)))); }
+      if (playing) { R.c.zoom = 1 / (1 + .75 * e); R.frame(); orbit.update(); } else { R.c.zoom = 1; R.look(blend(CAM[9], PLAY, ease(part(s, 0, .3)))); }
       if (jobs.size || drawJob) R.ask(); return;
     }
     if (playing) leave(); R.c.zoom = 1; R.ground(-3);
     if (kind === 'hero' || kind === 'go') {
       if (fresh) { R.only(all); R.tint([]); for (const g of all) R.put(g, REST); }
       let k = 1; if (kind === 'hero') { if (intro < 1) { t0 ||= t; intro = clamp((t - t0) / 2600); k = ease(intro) || .001; R.ask(); } R.sx = wide ? .22 : 0; R.sy = wide ? 0 : -.25; R.look(HERO); }
-      else { intro = 1; k = calm ? +(s < .4) : 1 - part(s, .12, .62); R.sx = wide ? .2 : 0; R.sy = wide ? 0 : -.14; R.slide = calm ? 0 : -1.1 * part(s, .84, 1) ** 2; R.look(blend(HERO, STEPS[0].cam, 0)); }
+      else { intro = 1; k = calm ? +(s < .4) : 1 - part(s, .12, .62); R.sx = wide ? .2 : 0; R.sy = wide ? 0 : -.14; R.slide = calm ? 0 : -1.1 * part(s, .84, 1) ** 2; R.look(HERO); }
       R.print(k); return;
     }
     const n = +kind, st = STEPS[n], next = STEPS[n + 1]; R.sx = wide ? .17 : 0; R.sy = wide ? 0 : .13; R.print(0);
     if (fresh) { R.only([...st.show, ...Object.keys(st.move)]); R.tint(Object.keys(st.move)); for (const g of all) R.put(g, REST); }
     const k = calm ? +(s > .35) : part(s, .2, .74); for (const g in st.move) { const m = st.move[g]; R.put(g, along(m.path, ease(part(k, ...m.at)))); }
     if (!calm) R.slide = st.page && s < .16 ? 1.1 * (1 - s / .16) ** 3 : next?.page && s > .86 ? -1.1 * ((s - .86) / .14) ** 3 : 0;
-    R.look(st.page || !n ? st.cam : blend(STEPS[n - 1].cam, st.cam, ease(part(s, 0, .22))));
+    R.look(st.page || !n ? CAM[n] : blend(CAM[n - 1], CAM[n], ease(part(s, 0, .22))));
   };
   addEventListener('scroll', () => R.ask(), { passive: true }); addEventListener('resize', () => { last = ''; R.ask(); });
   new IntersectionObserver(e => { R.off = !e[0].isIntersecting; R.ask(); }).observe(story);
